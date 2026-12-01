@@ -63,7 +63,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 1. ~~Self-host Three.js~~ Done (Dec 2026): `vendor/three.min.js` (three r128, from the official npm package), fallback removed, cdnjs removed from the CSP in `vercel.json` and `_headers`.
 2. Fonts: decision for now is to keep the free Google Fonts (Familjen Grotesk 400/500/700, IBM Plex Mono Light as stand-in for ABC Gaisyr Mono). Google receives the visitor IP; the privacy notice says so. For a fully self-hosted setup later: woff2 files in `assets/fonts/`, `@font-face` in `css/tokens.css`, then remove `fonts.googleapis.com` and `fonts.gstatic.com` from the CSP and the `<link>` in `index.html`.
 3. Domain: `https://kempelin.com` is a placeholder in `index.html` and `ko/index.html` (canonical, hreflang, Open Graph, JSON-LD), `sitemap.xml`, `robots.txt` and the www redirect in `vercel.json`. Replace everywhere once the domain is final.
-4. Contact data: `content/contact.js` holds placeholder phone and email. The address is in `index.html` (footer and privacy notice).
+4. Contact data: `content/contact.js` holds the placeholder phone (010-0000-0000) and the email. The address is in `index.html` (footer and privacy notice).
 5. Privacy notice (`#privacy` in `index.html`): must be reviewed by the client or a lawyer (operator, hosting region, Korean PIPA).
 6. Share image `assets/og/share.png` is a placeholder (system font, not the brand font); replace with the designed asset. Check previews in LinkedIn, iMessage and KakaoTalk.
 7. Replace the placeholder pictures `assets/img/work-*.jpg` and their alt texts with Kempelin's own work.
