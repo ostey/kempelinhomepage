@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-02
+- Business address from the company registration entered in both languages (H Tower, Daechi-dong); Korean privacy line now uses the registered name 주식회사 켐펠린.
+- Phone set to the temporary placeholder 010-0000-0000 (`content/contact.js`); replace with the real number.
+- Files: `index.html`, `ko/index.html`, `content/contact.js`, `CHANGES.md`.
+
 ## 2026-12-01
 - Added the website from the hand-over ZIP (first import).
 - Added `_headers` (security headers for Cloudflare Pages). HSTS without `includeSubDomains`/`preload`; pictures, videos and icons cached one day.
