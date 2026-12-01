@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Placeholder domain: replace with the final one (see README)
+Sitemap: https://kempelin.com/sitemap.xml
