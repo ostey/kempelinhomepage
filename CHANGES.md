@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-12
+- Business phone number updated to +82 10 8275 1804 (`content/contact.js`); the placeholder is gone. It is shown on both pages and used by the call link.
+- Files: `content/contact.js`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-02
 - Business address from the company registration entered in both languages (H Tower, Daechi-dong); Korean privacy line now uses the registered name 주식회사 켐펠린.
 - Phone set to the temporary placeholder 010-0000-0000 (`content/contact.js`); replace with the real number.
