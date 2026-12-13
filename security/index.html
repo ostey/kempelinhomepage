@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Security – Kempelin OS</title>
+<meta name="description" content="How Kempelin protects Amazon seller data in Kempelin OS: brand separation, credentials, staff access, logging, encryption, incidents.">
+<meta name="theme-color" content="#ABB9BA">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kempelin.com/security">
+<link rel="alternate" hreflang="en" href="https://kempelin.com/security">
+<link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security">
+<link rel="alternate" hreflang="x-default" href="https://kempelin.com/security">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kempelin">
+<meta property="og:title" content="Security – Kempelin OS">
+<meta property="og:description" content="How Kempelin protects Amazon seller data in Kempelin OS: brand separation, credentials, staff access, logging, encryption, incidents.">
+<meta property="og:url" content="https://kempelin.com/security">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kempelin.com/assets/og/share.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@300&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="dochead">
+  <a class="logo" href="/" aria-label="Kempelin"><svg viewBox="45.76 31.56 216.91 232.63" aria-hidden="true"><path fill="#25281F" d="M262.67,185.76c-42.2,1.33-84.5-5.27-125.19-15.79-1.91,14.66-6.55,28.73-13.25,41.84,7.25,4.26,7.38,9.27,7.13,21.61-.16,8.02-3.87,30.77-3.87,30.77,0,0-.84-13.65-4.55-24.31-2.58-7.44-7.45-14.31-7.45-14.31l-26.03,29.85,25.52-40.68c-7.85-21.47-11.38-32.47-11.63-55.42-25.89-42.05-44.51-70.22-57.59-127.76,16.49,31.43,25.61,45.56,46.99,73.95,2.24,2.97,17.58,23.15,18.95,23.79,2.06.96,7.96-2.95,12.8-.27,6.19,3.43,6.56,12.18,10.06,14.85,3.92,2.98,25.83,10.17,32,12.47,31.35,11.7,63.57,21.52,96.11,29.42Z"/></svg><span>kempelin</span></a>
+  <nav class="lang mono" aria-label="Language"><a href="/security" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="/ko/security" lang="ko" hreflang="ko">한국어</a></nav>
+</header>
+<main id="main" class="doc-main" tabindex="-1">
+<div class="doc-in">
+<p class="mono">Security</p>
+<h1>How we protect your data</h1>
+<!-- CONFIRM BEFORE LAUNCH: every statement on this page must be true in Kempelin OS on the day it goes live. Amazon checks developers against what they publish. -->
+<p class="doc-lede">Kempelin OS holds sales, advertising and inventory data of several brands. This page describes, in plain words, how we keep it apart and safe.</p>
+
+<h2>Brands are kept apart</h2>
+<p>Every record in Kempelin OS belongs to one brand. The database itself enforces who may read it, so a person can only see the brands they are assigned to. The same rules apply to our server code and to background jobs that collect data, not only to the screens.<!-- CONFIRM: row-level security covers server API, admin and background jobs. --></p>
+
+<h2>Amazon credentials</h2>
+<p>Amazon authorizations (tokens) are stored encrypted. They are never placed in code that runs in the browser or in logs, and only the collection job of the brand they belong to can use them. When a brand withdraws access, we delete them.<!-- CONFIRM: encrypted storage and no tokens in logs. --></p>
+
+<h2>Access for our team</h2>
+<ul>
+<li>Everyone has their own account. There are no shared sign-ins.</li>
+<li>Team members see only the brands they work on.</li>
+<li>Sign-in for our team requires a second factor.<!-- CONFIRM: MFA enforced for all staff accounts. --></li>
+<li>When someone leaves or changes role, access is removed within 24 hours.</li>
+</ul>
+
+<h2>Records of activity</h2>
+<p>Changes made in Kempelin OS, such as advertising bids and budgets, are logged with who made them, what changed and when. We review activity logs regularly to spot misuse.<!-- CONFIRM: review schedule (Amazon asks for bi-weekly log reviews). --></p>
+
+<h2>Encryption</h2>
+<p>All traffic uses HTTPS, with HTTP Strict Transport Security and a strict content security policy on our website. Data is encrypted at rest by our infrastructure providers.</p>
+
+<h2>Infrastructure and code</h2>
+<p>Kempelin OS runs on Vercel, Supabase and Cloudflare. Our source code is in a private repository, and secrets are kept in protected configuration, not in code.<!-- CONFIRM: no secrets in code; secret scanning on. --></p>
+
+<h2>Vulnerabilities</h2>
+<p>We keep software up to date and scan for known weaknesses. We fix critical issues within 7 days and high-risk issues within 30 days of finding them.<!-- CONFIRM: scanning is set up and these deadlines are met. --></p>
+
+<h2>Backups</h2>
+<p>The database is backed up, and we test restoring from a backup at regular intervals.<!-- CONFIRM: backups enabled on the Supabase plan in use; restore test schedule. --></p>
+
+<h2>If something goes wrong</h2>
+<p>We keep an incident response plan with a named contact. If an incident affects seller data, we notify Amazon within 24 hours and tell the affected brands without undue delay.</p>
+
+<h2>Less data, less risk</h2>
+<p>Kempelin OS does not request Amazon buyers’ personal data. We ask Amazon only for the access that the features need.</p>
+
+<h2>People decide</h2>
+<p>Suggestions made by software, for example advertising changes, take effect only after a person approves them.</p>
+
+<h2>Report a security problem</h2>
+<p>If you think you have found a weakness, write to <span data-mail></span><noscript> (turn on JavaScript to see the address)</noscript>. We read every report. Please do not access data that is not yours, and give us reasonable time to fix the issue before you share it.</p>
+
+<p class="mono doc-meta">Last updated: 14 December 2026</p>
+</div>
+</main>
+<footer class="dfoot mono" role="contentinfo">
+  <nav aria-label="Site pages"><a href="/">Home</a><a href="/solutions/amazon">Amazon software</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a><a href="/support">Support</a></nav>
+  <div><span>Kempelin Co., Ltd.</span><span>402-C16 (H Tower), 12, Teheran-ro 70-gil, Daechi-dong, Gangnam-gu, Seoul, Republic of Korea</span><span data-mail></span><noscript><span>Turn on JavaScript to see the email address.</span></noscript></div>
+</footer>
+<script type="module" src="/js/doc.js"></script>
+</body>
+</html>

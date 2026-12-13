@@ -186,3 +186,6 @@ html.pin .steps::after{height:calc((100% - 40px)*var(--p,0));background:var(--ac
 .hint{display:block;margin-top:12px}
 footer{margin-top:clamp(56px,12vh,120px);display:grid;gap:6px;color:var(--olive-soft)}
 
+/* footer links to the document pages (privacy, terms, security, Amazon software, support) */
+footer .f-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+footer .f-links a{color:inherit;text-underline-offset:3px}

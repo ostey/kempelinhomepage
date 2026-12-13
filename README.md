@@ -7,13 +7,16 @@ Specification: the Website PRD (Draft 1, 17 Nov 2026).
 ## Structure
 
 ```
-index.html                 English page: six sections + dialogs (simulations, privacy)
+index.html                 English page: six sections + dialogs (simulations)
 ko/index.html              Korean page (same markup, Korean text, paths start with ../)
+solutions/amazon/, privacy/, terms/, security/, support/
+                           document pages (English); Korean copies in ko/<same names>/
 css/
   tokens.css               colours, fonts, spacing, easing (change the look here)
   base.css                 reset, header/nav, intro, cursor, reveal, skip link, 404
   sections.css             hero, idea, services (pinned), explore, work, contact
-  simulations.css          overlays: amazon, instagram, tiktok, funding, privacy
+  simulations.css          overlays: amazon, instagram, tiktok, funding
+  pages.css                document pages (Amazon software, privacy, terms, security, support)
 js/
   boot.js                  runs first in <head>: js class, scroll reset, intro state
   main.js                  entry point, imports the modules below
@@ -27,6 +30,7 @@ js/
   dialog.js                focus trap and inert background for overlays
   contact.js, phone.js     phone/email assembled from parts, reveal button
   reveal.js, cursor.js, pictures.js
+  doc.js                   document pages only: assembles the email address in the browser
 content/
   strings.js               picks the language from <html lang>
   strings.en.js, strings.ko.js   all text that scripts insert (hints, calculator, funding programmes)
@@ -38,6 +42,10 @@ sitemap.xml, robots.txt, 404.html
 vercel.json                security headers (CSP), caching, www redirect
 scripts/fetch-vendor.sh
 ```
+
+## Document pages
+
+`/solutions/amazon`, `/privacy`, `/terms`, `/security`, `/support` and their Korean copies under `/ko/` are plain static HTML (one `index.html` per folder; `cleanUrls` in `vercel.json` serves them without the file name). They share the header, footer and styles; each has a Korean twin, so **change both**. Comments marked `CONFIRM` in the HTML are statements that must be checked against reality before launch; remove the comments once checked.
 
 Visible page copy lives in `index.html` as real HTML text (needed for search engines and visitors without JavaScript).
 Text inserted by scripts lives in `content/`.
@@ -56,7 +64,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 
 ## Deep links
 
-`#hero #idea #services #explore #work #contact`, simulations `#sim-amazon #sim-instagram #sim-tiktok #sim-funding`, privacy notice `#privacy`. Escape closes an overlay.
+`#hero #idea #services #explore #work #contact`, simulations `#sim-amazon #sim-instagram #sim-tiktok #sim-funding`. Escape closes an overlay. The privacy notice is its own page, `/privacy`.
 
 ## Before going live
 
@@ -64,7 +72,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 2. Fonts: decision for now is to keep the free Google Fonts (Familjen Grotesk 400/500/700, IBM Plex Mono Light as stand-in for ABC Gaisyr Mono). Google receives the visitor IP; the privacy notice says so. For a fully self-hosted setup later: woff2 files in `assets/fonts/`, `@font-face` in `css/tokens.css`, then remove `fonts.googleapis.com` and `fonts.gstatic.com` from the CSP and the `<link>` in `index.html`.
 3. Domain: `https://kempelin.com` is a placeholder in `index.html` and `ko/index.html` (canonical, hreflang, Open Graph, JSON-LD), `sitemap.xml`, `robots.txt` and the www redirect in `vercel.json`. Replace everywhere once the domain is final.
 4. Contact data: `content/contact.js` holds the business phone and the email. The address is in `index.html` (footer and privacy notice).
-5. Privacy notice (`#privacy` in `index.html`): must be reviewed by the client or a lawyer (operator, hosting region, Korean PIPA).
+5. Document pages (`/privacy`, `/terms`, `/security`, `/solutions/amazon`, `/support`): the privacy notice and terms must be reviewed by a lawyer (operator, data protection officer, hosting regions, retention, Korean PIPA), and every `CONFIRM` comment checked (see Document pages).
 6. Share image `assets/og/share.png` is a placeholder (system font, not the brand font); replace with the designed asset. Check previews in LinkedIn, iMessage and KakaoTalk.
 7. Replace the placeholder pictures `assets/img/work-*.jpg` and their alt texts with Kempelin's own work.
 8. Test the 3D swift on real phones; run Lighthouse, axe, a keyboard pass and VoiceOver (PRD 13).

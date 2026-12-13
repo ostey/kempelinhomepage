@@ -1,0 +1,48 @@
+/* Document pages: Amazon software, privacy, terms, security, support (EN at /, KO at /ko/).
+   Linked only from those pages. Uses the tokens and the logo/language styles from tokens.css and base.css. */
+body.doc{min-height:100svh;display:flex;flex-direction:column;background:var(--mist);overflow-x:clip}
+.dochead{display:flex;justify-content:space-between;align-items:flex-start;padding:max(22px,env(safe-area-inset-top,0px)) var(--padr) 0 var(--pad)}
+.doc-main{flex:1;padding:clamp(56px,11vh,128px) var(--padr) clamp(56px,9vh,96px) var(--pad)}
+.doc-main:focus{outline:none}
+.doc-in{max-width:46rem}
+.doc-main h1{margin:10px 0 18px;font-size:clamp(34px,6vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:500}
+.doc-lede{margin:0 0 8px;font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:34em}
+.doc-meta{margin:18px 0 0;color:var(--olive-soft)}
+.doc-main h2{margin:clamp(36px,6vh,56px) 0 10px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
+.doc-main h3{margin:22px 0 6px;font-size:18px;font-weight:700;line-height:1.3}
+.doc-main p,.doc-main li{font-size:18px;line-height:1.55}
+.doc-main p{margin:0 0 12px}
+.doc-main ul,.doc-main ol{margin:0 0 14px;padding-left:1.2em}
+.doc-main li{margin:0 0 8px}
+.doc-main a{text-underline-offset:3px}
+.doc-main strong{font-weight:700}
+
+/* tables (data we handle, service providers) */
+.tbl{overflow-x:auto;margin:14px 0 22px}
+.doc-main table{width:100%;min-width:36rem;border-collapse:collapse}
+.doc-main th,.doc-main td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px solid rgba(37,40,31,.28);font-size:16px;line-height:1.45}
+.doc-main th{font-family:var(--mono);font-weight:300;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.doc-main tr:last-child td{border-bottom:1px solid rgba(37,40,31,.28)}
+
+.callout{margin:20px 0;padding:16px 20px;background:var(--butter);border-radius:14px}
+.callout p:last-child{margin-bottom:0}
+
+/* footer */
+.dfoot{display:grid;gap:14px;padding:28px var(--padr) max(28px,env(safe-area-inset-bottom,0px)) var(--pad);border-top:1px solid rgba(37,40,31,.2);color:var(--olive-soft)}
+.dfoot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.dfoot a{color:inherit;text-underline-offset:3px}
+.dfoot span{display:block}
+
+/* Korean: Hangul needs more leading than Latin */
+html[lang="ko"] .doc-main :is(p,li){line-height:1.7}
+html[lang="ko"] .doc-lede{line-height:1.55}
+html[lang="ko"] .doc-main h1{max-width:14em}
+html[lang="ko"] .doc-main :is(h1,h2,h3){text-wrap:balance;word-break:keep-all}
+html[lang="ko"] .doc-main :is(th,td){line-height:1.55}
+
+/* narrow screens: let table columns wrap instead of scrolling sideways */
+@media(max-width:640px){
+  .doc-main table{min-width:0}
+  .doc-main th,.doc-main td{padding-right:10px;font-size:15px}
+  .doc-main th{font-size:11px}
+}

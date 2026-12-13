@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-14
+- New document pages in English and Korean: `/solutions/amazon` (Kempelin OS for Amazon sellers, needed for the Amazon SP-API public developer profile), `/privacy`, `/terms`, `/security`, `/support` (and `/ko/...`). They are plain HTML in one folder each; new `css/pages.css` and `js/doc.js`.
+- The privacy notice is no longer a pop-up on the start page: removed `#sim-privacy` from `index.html` and `ko/index.html` and its entry in `js/simulations.js`; the footer now links to the pages. `js/contact.js` no longer fills `#mailPriv`.
+- `sitemap.xml` lists the new pages with `hreflang` pairs.
+- Statements marked `CONFIRM` in the new pages must be checked before launch.
+- Files: `solutions/`, `privacy/`, `terms/`, `security/`, `support/`, `ko/solutions/`, `ko/privacy/`, `ko/terms/`, `ko/security/`, `ko/support/`, `css/pages.css`, `css/sections.css`, `js/doc.js`, `js/contact.js`, `js/simulations.js`, `index.html`, `ko/index.html`, `sitemap.xml`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-12
 - Business phone number updated to +82 10 8275 1804 (`content/contact.js`); the placeholder is gone. It is shown on both pages and used by the call link.
 - Files: `content/contact.js`, `README.md`, `CHANGES.md`.
