@@ -36,40 +36,40 @@
 <div class="doc-in">
 <p class="mono">Security</p>
 <h1>How we protect your data</h1>
-<!-- CONFIRM BEFORE LAUNCH: every statement on this page must be true in Kempelin OS on the day it goes live. Amazon checks developers against what they publish. -->
+<!-- CONFIRM BEFORE LAUNCH: every statement on this page must be true in Kempelin OS on the day it goes live. Amazon checks developers against what they publish. Checked against the kempelin-os code on 2026-12-14. Left out on purpose until they are real: second-factor sign-in, regular log review, vulnerability management, backups, incident response plan. Add them back when they are in place. -->
 <p class="doc-lede">Kempelin OS holds sales, advertising and inventory data of several brands. This page describes, in plain words, how we keep it apart and safe.</p>
 
 <h2>Brands are kept apart</h2>
-<p>Every record in Kempelin OS belongs to one brand. The database itself enforces who may read it, so a person can only see the brands they are assigned to. The same rules apply to our server code and to background jobs that collect data, not only to the screens.<!-- CONFIRM: row-level security covers server API, admin and background jobs. --></p>
+<p>Every record in Kempelin OS belongs to one brand. For people who sign in, the database itself enforces who may read it: team members see only the brands they are assigned to, and a brand’s own users see only that brand. Amazon data tables cannot be read directly by signed-in users at all; only our server reads them.</p>
+<p>Our server code and the background jobs that collect data need wider access. They work on one brand at a time and use only that brand’s credentials.<!-- CONFIRM: every server page and action that uses the service client checks brand access first and filters by client_id (checked: sales page and the cron fan-out; not all 29 files). --></p>
 
 <h2>Amazon credentials</h2>
-<p>Amazon authorizations (tokens) are stored encrypted. They are never placed in code that runs in the browser or in logs, and only the collection job of the brand they belong to can use them. When a brand withdraws access, we delete them.<!-- CONFIRM: encrypted storage and no tokens in logs. --></p>
+<p>Amazon authorizations (tokens) are stored encrypted. They are never placed in code that runs in the browser or in logs, and only the collection job of the brand they belong to can use them. When a brand withdraws access, we delete them.</p>
 
 <h2>Access for our team</h2>
 <ul>
 <li>Everyone has their own account. There are no shared sign-ins.</li>
 <li>Team members see only the brands they work on.</li>
-<li>Sign-in for our team requires a second factor.<!-- CONFIRM: MFA enforced for all staff accounts. --></li>
+<!-- ADD BACK when enforced for all staff accounts: <li>Sign-in for our team requires a second factor.</li> -->
 <li>When someone leaves or changes role, access is removed within 24 hours.</li>
 </ul>
 
 <h2>Records of activity</h2>
-<p>Changes made in Kempelin OS, such as advertising bids and budgets, are logged with who made them, what changed and when. We review activity logs regularly to spot misuse.<!-- CONFIRM: review schedule (Amazon asks for bi-weekly log reviews). --></p>
+<p>Changes made in Kempelin OS to advertising bids and states are logged with who made them (name, email and role), what changed, when, and from which IP address. Log entries cannot be edited or deleted.</p>
+<!-- ADD BACK when scheduled: regular review of activity logs (Amazon asks for bi-weekly log reviews). -->
 
 <h2>Encryption</h2>
 <p>All traffic uses HTTPS, with HTTP Strict Transport Security and a strict content security policy on our website. Data is encrypted at rest by our infrastructure providers.</p>
 
 <h2>Infrastructure and code</h2>
-<p>Kempelin OS runs on Vercel, Supabase and Cloudflare. Our source code is in a private repository, and secrets are kept in protected configuration, not in code.<!-- CONFIRM: no secrets in code; secret scanning on. --></p>
+<p>Kempelin OS runs on Vercel, Supabase and Cloudflare. Our source code is in a private repository, and secrets are kept in protected configuration, not in code. Scheduled jobs are protected by a secret and cannot be started by outsiders.</p>
 
-<h2>Vulnerabilities</h2>
-<p>We keep software up to date and scan for known weaknesses. We fix critical issues within 7 days and high-risk issues within 30 days of finding them.<!-- CONFIRM: scanning is set up and these deadlines are met. --></p>
+<!-- ADD BACK when automated dependency checks run and the deadlines are met: section "Vulnerabilities": critical issues fixed within 7 days, high-risk within 30 days (Amazon DPP). Known open issue 2026-12-14: xlsx has a high-severity advisory with no fix. -->
 
-<h2>Backups</h2>
-<p>The database is backed up, and we test restoring from a backup at regular intervals.<!-- CONFIRM: backups enabled on the Supabase plan in use; restore test schedule. --></p>
+<!-- ADD BACK when backups are on for the Supabase plan in use and a restore test is scheduled: section "Backups". -->
 
 <h2>If something goes wrong</h2>
-<p>We keep an incident response plan with a named contact. If an incident affects seller data, we notify Amazon within 24 hours and tell the affected brands without undue delay.</p>
+<p>If an incident affects seller data, we notify Amazon within 24 hours and tell the affected brands without undue delay.<!-- CONFIRM: write the incident response plan and name an incident contact (Amazon DPP), then add: We keep an incident response plan with a named contact. --></p>
 
 <h2>Less data, less risk</h2>
 <p>Kempelin OS does not request Amazon buyers’ personal data. We ask Amazon only for the access that the features need.</p>
