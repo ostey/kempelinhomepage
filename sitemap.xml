@@ -8,4 +8,44 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/"/>
   </url>
+  <url><loc>https://kempelin.com/solutions/amazon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/solutions/amazon"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/solutions/amazon"/>
+  </url>
+  <url><loc>https://kempelin.com/ko/solutions/amazon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/solutions/amazon"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/solutions/amazon"/>
+  </url>
+  <url><loc>https://kempelin.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/privacy"/>
+  </url>
+  <url><loc>https://kempelin.com/ko/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/privacy"/>
+  </url>
+  <url><loc>https://kempelin.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/terms"/>
+  </url>
+  <url><loc>https://kempelin.com/ko/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/terms"/>
+  </url>
+  <url><loc>https://kempelin.com/security</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/security"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security"/>
+  </url>
+  <url><loc>https://kempelin.com/ko/security</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/security"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security"/>
+  </url>
+  <url><loc>https://kempelin.com/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/support"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/support"/>
+  </url>
+  <url><loc>https://kempelin.com/ko/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/support"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/support"/>
+  </url>
 </urlset>

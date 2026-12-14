@@ -113,7 +113,7 @@ function initFU(){
 }
 
 /* --- overlay manager --- */
-var SIMS=[{h:'sim-instagram',id:'sim-ig',f:initIG},{h:'sim-tiktok',id:'sim-tt',f:initTT},{h:'sim-funding',id:'sim-fund',f:initFU},{h:'privacy',id:'sim-privacy',f:function(){return {open:function(){},close:function(){}}}}];
+var SIMS=[{h:'sim-instagram',id:'sim-ig',f:initIG},{h:'sim-tiktok',id:'sim-tt',f:initTT},{h:'sim-funding',id:'sim-fund',f:initFU}];
 var lastFocus=null;
 SIMS.forEach(function(s){ s.el=document.getElementById(s.id); s.api=s.f(); });
 function isOpen(s){return s.el.classList.contains('open')}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>보안 – Kempelin OS</title>
+<meta name="description" content="켐펠린이 Kempelin OS에서 Amazon 셀러 데이터를 보호하는 방법: 브랜드 간 분리, 자격증명, 직원 접근, 기록, 암호화, 사고 대응.">
+<meta name="theme-color" content="#ABB9BA">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://kempelin.com/ko/security">
+<link rel="alternate" hreflang="en" href="https://kempelin.com/security">
+<link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security">
+<link rel="alternate" hreflang="x-default" href="https://kempelin.com/security">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kempelin">
+<meta property="og:title" content="보안 – Kempelin OS">
+<meta property="og:description" content="켐펠린이 Kempelin OS에서 Amazon 셀러 데이터를 보호하는 방법: 브랜드 간 분리, 자격증명, 직원 접근, 기록, 암호화, 사고 대응.">
+<meta property="og:url" content="https://kempelin.com/ko/security">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://kempelin.com/assets/og/share.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=IBM+Plex+Mono:wght@300&display=swap">
+<link rel="stylesheet" href="/css/fonts-ko.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/ko.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="dochead">
+  <a class="logo" href="/ko/" aria-label="Kempelin"><svg viewBox="45.76 31.56 216.91 232.63" aria-hidden="true"><path fill="#25281F" d="M262.67,185.76c-42.2,1.33-84.5-5.27-125.19-15.79-1.91,14.66-6.55,28.73-13.25,41.84,7.25,4.26,7.38,9.27,7.13,21.61-.16,8.02-3.87,30.77-3.87,30.77,0,0-.84-13.65-4.55-24.31-2.58-7.44-7.45-14.31-7.45-14.31l-26.03,29.85,25.52-40.68c-7.85-21.47-11.38-32.47-11.63-55.42-25.89-42.05-44.51-70.22-57.59-127.76,16.49,31.43,25.61,45.56,46.99,73.95,2.24,2.97,17.58,23.15,18.95,23.79,2.06.96,7.96-2.95,12.8-.27,6.19,3.43,6.56,12.18,10.06,14.85,3.92,2.98,25.83,10.17,32,12.47,31.35,11.7,63.57,21.52,96.11,29.42Z"/></svg><span>kempelin</span></a>
+  <nav class="lang mono" aria-label="언어"><a href="/security" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="/ko/security" lang="ko" hreflang="ko" aria-current="true">한국어</a></nav>
+</header>
+<main id="main" class="doc-main" tabindex="-1">
+<div class="doc-in">
+<p class="mono">보안</p>
+<h1>데이터를 보호하는 방법</h1>
+<!-- CONFIRM BEFORE LAUNCH: 이 페이지의 모든 문장은 공개하는 날 Kempelin OS에서 실제로 사실이어야 합니다. Amazon은 개발자가 공개한 내용과 실제를 대조해 확인합니다. 2026-12-14에 kempelin-os 코드와 대조했습니다. 실제로 갖춰지기 전까지 일부러 뺀 것: 2단계 인증, 활동 기록 정기 검토, 취약점 관리, 백업, 사고 대응 계획. 갖춰지면 다시 넣으세요. -->
+<p class="doc-lede">Kempelin OS에는 여러 브랜드의 매출, 광고, 재고 정보가 있습니다. 이 정보를 어떻게 분리하고 안전하게 지키는지 쉬운 말로 적었습니다.</p>
+
+<h2>브랜드는 서로 분리됩니다</h2>
+<p>Kempelin OS의 모든 기록은 한 브랜드에 속합니다. 로그인한 사람에 대해서는 누가 읽을 수 있는지를 데이터베이스 자체가 통제합니다. 팀원은 자신에게 배정된 브랜드만 보고, 브랜드의 이용자는 그 브랜드만 봅니다. Amazon 데이터 테이블은 로그인한 사용자가 직접 읽을 수 없고, 저희 서버만 읽습니다.</p>
+<p>서버 코드와 데이터를 모으는 백그라운드 작업은 더 넓은 접근이 필요합니다. 이들은 한 번에 한 브랜드씩, 그 브랜드의 자격증명만 써서 작동합니다.<!-- CONFIRM: 서비스 클라이언트를 쓰는 모든 서버 페이지와 액션이 먼저 브랜드 접근을 확인하고 client_id로 거르는지 (확인한 것: 매출 페이지와 크론 분배. 29개 파일 전부는 아님). --></p>
+
+<h2>Amazon 자격증명</h2>
+<p>Amazon 승인 정보(토큰)는 암호화해서 저장합니다. 브라우저에서 실행되는 코드나 로그에는 넣지 않으며, 그 토큰이 속한 브랜드의 수집 작업만 사용할 수 있습니다. 브랜드가 접근을 철회하면 삭제합니다.</p>
+
+<h2>팀원의 접근</h2>
+<ul>
+<li>모든 사람이 자기 계정을 씁니다. 공용 로그인은 없습니다.</li>
+<li>팀원은 자신이 맡은 브랜드만 봅니다.</li>
+<!-- 모든 직원 계정에 적용되면 다시 넣기: <li>팀원 로그인에는 2단계 인증이 필요합니다.</li> -->
+<li>퇴사하거나 역할이 바뀌면 24시간 안에 접근 권한을 회수합니다.</li>
+</ul>
+
+<h2>활동 기록</h2>
+<p>Kempelin OS에서 광고 입찰가와 상태를 바꾸면 누가(이름, 이메일, 역할), 무엇을, 언제, 어느 IP 주소에서 바꿨는지 기록합니다. 기록은 수정하거나 삭제할 수 없습니다.</p>
+<!-- 일정이 잡히면 다시 넣기: 활동 기록의 정기 검토 (Amazon은 격주 로그 검토를 요구). -->
+
+<h2>암호화</h2>
+<p>모든 통신은 HTTPS를 쓰며, 저희 웹사이트에는 HTTP Strict Transport Security와 엄격한 콘텐츠 보안 정책을 적용했습니다. 저장된 데이터는 인프라 업체가 암호화합니다.</p>
+
+<h2>인프라와 코드</h2>
+<p>Kempelin OS는 Vercel, Supabase, Cloudflare에서 운영됩니다. 소스 코드는 비공개 저장소에 있고, 비밀 값은 코드가 아니라 보호된 설정에 보관합니다. 예약 작업은 비밀 값으로 보호되어 외부에서 시작할 수 없습니다.</p>
+
+<!-- 자동 의존성 점검이 돌고 기한을 지킬 수 있으면 다시 넣기: 섹션 "취약점" (심각 7일, 높음 30일 안에 수정, Amazon DPP). 2026-12-14 기준 열린 문제: xlsx에 높음 등급 권고가 있고 수정판이 없음. -->
+
+<!-- 사용 중인 Supabase 플랜에서 백업이 켜지고 복원 시험이 잡히면 다시 넣기: 섹션 "백업". -->
+
+<h2>문제가 생기면</h2>
+<p>셀러 데이터에 영향을 주는 사고가 생기면 24시간 안에 Amazon에 알리고, 영향을 받은 브랜드에도 지체 없이 알립니다.<!-- CONFIRM: 사고 대응 계획을 쓰고 담당자를 지정한 뒤(Amazon DPP) 이 문장을 추가: 사고 대응 계획과 지정된 담당자를 두고 있습니다. --></p>
+
+<h2>적게 가질수록 위험도 적습니다</h2>
+<p>Kempelin OS는 Amazon 구매자의 개인정보를 요청하지 않습니다. 기능에 필요한 접근 권한만 Amazon에 요청합니다.</p>
+
+<h2>결정은 사람이 합니다</h2>
+<p>광고 변경 같은 소프트웨어의 제안은 사람이 승인한 뒤에만 적용됩니다.</p>
+
+<h2>보안 문제 신고</h2>
+<p>취약점을 발견했다고 생각하시면 <span data-mail></span><noscript> (이메일 주소를 보려면 JavaScript를 켜 주세요)</noscript>로 알려 주세요. 모든 신고를 읽습니다. 본인의 것이 아닌 데이터에는 접근하지 말아 주시고, 공개하기 전에 고칠 수 있도록 합리적인 시간을 주세요.</p>
+
+<p class="mono doc-meta">최종 업데이트: 2026년 12월 14일</p>
+</div>
+</main>
+<footer class="dfoot mono" role="contentinfo">
+  <nav aria-label="사이트 페이지"><a href="/ko/">홈</a><a href="/ko/solutions/amazon">Amazon 소프트웨어</a><a href="/ko/privacy">개인정보 처리방침</a><a href="/ko/terms">이용약관</a><a href="/ko/security">보안</a><a href="/ko/support">고객지원</a></nav>
+  <div><span>Kempelin Co., Ltd. (주식회사 켐펠린)</span><span>서울특별시 강남구 테헤란로70길 12, 402-C16호 (대치동, H 타워)</span><span data-mail></span><noscript><span>이메일 주소를 보려면 JavaScript를 켜 주세요.</span></noscript></div>
+</footer>
+<script type="module" src="/js/doc.js"></script>
+</body>
+</html>
