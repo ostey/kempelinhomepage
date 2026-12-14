@@ -36,7 +36,7 @@
 <div class="doc-in">
 <p class="mono">Security</p>
 <h1>How we protect your data</h1>
-<!-- CONFIRM BEFORE LAUNCH: every statement on this page must be true in Kempelin OS on the day it goes live. Amazon checks developers against what they publish. Checked against the kempelin-os code on 2026-12-14. Left out on purpose until they are real: second-factor sign-in, regular log review, vulnerability management, backups, incident response plan. Add them back when they are in place. -->
+<!-- CONFIRM BEFORE LAUNCH: every statement on this page must be true in Kempelin OS on the day it goes live. Amazon checks developers against what they publish. Checked against the kempelin-os code on 2026-12-14. Second-factor sign-in was added on 2026-12-14 (enforced for owner, manager and staff accounts with MFA_REQUIRED=1 in production). Left out on purpose until they are real: regular log review, vulnerability management, backups, incident response plan. Add them back when they are in place. -->
 <p class="doc-lede">Kempelin OS holds sales, advertising and inventory data of several brands. This page describes, in plain words, how we keep it apart and safe.</p>
 
 <h2>Brands are kept apart</h2>
@@ -50,7 +50,7 @@
 <ul>
 <li>Everyone has their own account. There are no shared sign-ins.</li>
 <li>Team members see only the brands they work on.</li>
-<!-- ADD BACK when enforced for all staff accounts: <li>Sign-in for our team requires a second factor.</li> -->
+<li>Sign-in for our team requires a second factor, a one-time code from an authenticator app, in addition to the password. Brands’ own users are not asked for it.</li>
 <li>When someone leaves or changes role, access is removed within 24 hours.</li>
 </ul>
 
