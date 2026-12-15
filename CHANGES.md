@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-15 (3)
+- `ko/index.html`: Korean copy made plainer and less boastful. Start page: new headline ("…미국 시장의 반응부터 확인하세요", also in title, Open Graph/Twitter titles and share image alt) and new sub line; second section: "대박"/"하룻밤" lines toned down; closing line "무엇이 맞을지 함께 이야기해 보겠습니다." The English page is unchanged.
+- Files: `ko/index.html`, `CHANGES.md`.
+
 ## 2026-12-15 (2)
 - `ko/index.html`: start-page headline ending changed from "테스트하세요" to "테스트하셈" (headline, page title, Open Graph/Twitter titles, share image alt). The English page is unchanged.
 - Files: `ko/index.html`, `CHANGES.md`.
