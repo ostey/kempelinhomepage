@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-15 (2)
+- `ko/index.html`: start-page headline ending changed from "테스트하세요" to "테스트하셈" (headline, page title, Open Graph/Twitter titles, share image alt). The English page is unchanged.
+- Files: `ko/index.html`, `CHANGES.md`.
+
 ## 2026-12-15
 - "Last updated" date changed to 15 December 2026 on all document pages (`/privacy`, `/terms`, `/security`, `/support`, `/solutions/amazon`) in English and Korean.
 - Files: the ten document pages under `privacy/`, `terms/`, `security/`, `support/`, `solutions/amazon/` and their `ko/` counterparts, `CHANGES.md`.
