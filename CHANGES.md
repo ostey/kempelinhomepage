@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-15 (4)
+- `ko/index.html`: new start-page slogan "미국 시장은 한 번에 끝나지 않습니다." (headline, page title, Open Graph/Twitter titles, share image alt) and new sub line about one team doing Amazon, Instagram and TikTok Shop end to end at a cost that lasts. The English page is unchanged.
+- Files: `ko/index.html`, `CHANGES.md`.
+
 ## 2026-12-15 (3)
 - `ko/index.html`: Korean copy made plainer and less boastful. Start page: new headline ("…미국 시장의 반응부터 확인하세요", also in title, Open Graph/Twitter titles and share image alt) and new sub line; second section: "대박"/"하룻밤" lines toned down; closing line "무엇이 맞을지 함께 이야기해 보겠습니다." The English page is unchanged.
 - Files: `ko/index.html`, `CHANGES.md`.
