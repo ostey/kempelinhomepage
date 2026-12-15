@@ -1,8 +1,8 @@
 # Changes
 
 ## 2026-12-15
-- Privacy notice: "Last updated" date changed to 15 December 2026 in `privacy/index.html` and `ko/privacy/index.html`.
-- Files: `privacy/index.html`, `ko/privacy/index.html`, `CHANGES.md`.
+- "Last updated" date changed to 15 December 2026 on all document pages (`/privacy`, `/terms`, `/security`, `/support`, `/solutions/amazon`) in English and Korean.
+- Files: the ten document pages under `privacy/`, `terms/`, `security/`, `support/`, `solutions/amazon/` and their `ko/` counterparts, `CHANGES.md`.
 
 ## 2026-12-14
 - New document pages in English and Korean: `/solutions/amazon` (Kempelin OS for Amazon sellers, needed for the Amazon SP-API public developer profile), `/privacy`, `/terms`, `/security`, `/support` (and `/ko/...`). They are plain HTML in one folder each; new `css/pages.css` and `js/doc.js`.
