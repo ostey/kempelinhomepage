@@ -6,6 +6,13 @@
 - Korean meta/og descriptions of `ko/terms` and `ko/support` made more informative (they were 36 and 50 characters).
 - Files: `sitemap.xml`, `robots.txt`, `ko/terms/index.html`, `ko/support/index.html`, `CHANGES.md`.
 
+
+## 2026-12-21 (2)
+- Fonts are now self-hosted: Familjen Grotesk 400/500/700 and IBM Plex Mono 300 as Latin-subset woff2 in `assets/fonts/` (SIL OFL licence files included), declared in the new `css/fonts-latin.css`. Same fonts, same look. The Google Fonts links were removed from all 12 pages; the two home pages preload the bold logo font.
+- `vercel.json` CSP: removed fonts.googleapis.com and fonts.gstatic.com (`style-src 'self'; font-src 'self'`).
+- Privacy notices (EN/KO): removed the sentence that the visitor IP goes to Google for fonts; Google LLC row now lists only visitor statistics.
+- Files: 12 HTML pages, `css/fonts-latin.css`, `assets/fonts/familjen-grotesk/`, `assets/fonts/ibm-plex-mono/`, `vercel.json`, `privacy/index.html`, `ko/privacy/index.html`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-21
 - Korean company name and structured data (SEO). Korean home: title, og:title and twitter:title now read "Kempelin(켐펠린) – …"; description (meta, og, twitter) now includes "켐펠린", "아마존" and "TikTok Shop"; footer company line is "주식회사 켐펠린".
 - JSON-LD on both home pages rebuilt: Organization (`@id` `#org`, one canonical `url` https://kempelin.com/ in both languages, `legalName` 주식회사 켐펠린, `alternateName` Kempelin / 켐펠린 / 주식회사 켐펠린, logo, per-language description, address in the registered form, `areaServed`, `knowsAbout`) and one WebSite per language (`#site-en`, `#site-ko`, `inLanguage`, publisher = Organization). English visible text unchanged. Postal code 06193 added to the address. Telephone and e-mail are deliberately not in the structured data (the business number is not to be shown in search results).
