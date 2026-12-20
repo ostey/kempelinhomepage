@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-20 (2)
+- The site is hosted on Vercel only (Cloudflare Pages project deleted; Cloudflare still provides DNS). Removed `_headers`, which was only used by Cloudflare Pages; `vercel.json` is the one place for security headers.
+- `vercel.json` cache rules: `/assets/fonts/*` one year (immutable); `/assets/img|video|icons|og/*` one day, because pictures keep their file names when replaced. Before, everything under `/assets/` was cached for a year, so a replaced picture could stay stale in visitors' browsers.
+- Files: `_headers` (deleted), `vercel.json`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-20
 - Google Analytics 4 (G-302JM8HZZN) on every page, English and Korean (`js/analytics.js`, one `<script defer>` per page). No GA/GTM tag existed before, so nothing was duplicated; the file refuses to load twice.
 - Privacy settings in the code: runs only on kempelin.com / www.kempelin.com (not on localhost, pages.dev or Vercel previews); no Google signals; no ad personalization; sends the page path only (no query string or #fragment); referrer cut to the site name; skipped when the browser sends Do Not Track or Global Privacy Control.
