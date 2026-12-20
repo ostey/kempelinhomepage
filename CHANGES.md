@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-21 (3)
+- `sitemap.xml`: added `lastmod` (date of the last change of each page) and `x-default` hreflang (English) to all 12 entries.
+- `robots.txt`: removed the outdated "Placeholder domain" comment.
+- Korean meta/og descriptions of `ko/terms` and `ko/support` made more informative (they were 36 and 50 characters).
+- Files: `sitemap.xml`, `robots.txt`, `ko/terms/index.html`, `ko/support/index.html`, `CHANGES.md`.
+
+
 ## 2026-12-21 (2)
 - Fonts are now self-hosted: Familjen Grotesk 400/500/700 and IBM Plex Mono 300 as Latin-subset woff2 in `assets/fonts/` (SIL OFL licence files included), declared in the new `css/fonts-latin.css`. Same fonts, same look. The Google Fonts links were removed from all 12 pages; the two home pages preload the bold logo font.
 - `vercel.json` CSP: removed fonts.googleapis.com and fonts.gstatic.com (`style-src 'self'; font-src 'self'`).

@@ -1,51 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://kempelin.com/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/"/>
   </url>
   <url><loc>https://kempelin.com/ko/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/"/>
   </url>
   <url><loc>https://kempelin.com/solutions/amazon</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/solutions/amazon"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/solutions/amazon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/solutions/amazon"/>
   </url>
   <url><loc>https://kempelin.com/ko/solutions/amazon</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/solutions/amazon"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/solutions/amazon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/solutions/amazon"/>
   </url>
   <url><loc>https://kempelin.com/privacy</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/privacy"/>
   </url>
   <url><loc>https://kempelin.com/ko/privacy</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/privacy"/>
   </url>
   <url><loc>https://kempelin.com/terms</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/terms"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/terms"/>
   </url>
   <url><loc>https://kempelin.com/ko/terms</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/terms"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/terms"/>
   </url>
   <url><loc>https://kempelin.com/security</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/security"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/security"/>
   </url>
   <url><loc>https://kempelin.com/ko/security</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/security"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/security"/>
   </url>
   <url><loc>https://kempelin.com/support</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/support"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/support"/>
   </url>
   <url><loc>https://kempelin.com/ko/support</loc>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://kempelin.com/support"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://kempelin.com/ko/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kempelin.com/support"/>
   </url>
 </urlset>
