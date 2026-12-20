@@ -73,7 +73,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 3. Domain: `https://kempelin.com` is a placeholder in `index.html` and `ko/index.html` (canonical, hreflang, Open Graph, JSON-LD), `sitemap.xml`, `robots.txt` and the www redirect in `vercel.json`. Replace everywhere once the domain is final.
 4. Contact data: `content/contact.js` holds the business phone and the email. The address is in `index.html` (footer and privacy notice).
 5. Document pages (`/privacy`, `/terms`, `/security`, `/solutions/amazon`, `/support`): the privacy notice and terms must be reviewed by a lawyer (operator, data protection officer, hosting regions, retention, Korean PIPA), and every `CONFIRM` comment checked (see Document pages).
-6. Share image `assets/og/share.png` is a placeholder (system font, not the brand font); replace with the designed asset. Check previews in LinkedIn, iMessage and KakaoTalk.
+6. Share image `assets/og/share.png` (1200×630): Mist background, swallow mark and the wordmark in Familjen Grotesk, no slogan, so it fits both languages and survives headline changes. Check previews in LinkedIn, iMessage and KakaoTalk after changing it (these services cache old images; use their debugger/refresh tools).
 7. Replace the placeholder pictures `assets/img/work-*.jpg` and their alt texts with Kempelin's own work.
 8. Test the 3D swift on real phones; run Lighthouse, axe, a keyboard pass and VoiceOver (PRD 13).
 
