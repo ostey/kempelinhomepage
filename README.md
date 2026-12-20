@@ -68,7 +68,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 
 ## Before going live
 
-1. ~~Self-host Three.js~~ Done (Dec 2026): `vendor/three.min.js` (three r128, from the official npm package), fallback removed, cdnjs removed from the CSP in `vercel.json` and `_headers`.
+1. ~~Self-host Three.js~~ Done (Dec 2026): `vendor/three.min.js` (three r128, from the official npm package), fallback removed, cdnjs removed from the CSP in `vercel.json`.
 2. Fonts: decision for now is to keep the free Google Fonts (Familjen Grotesk 400/500/700, IBM Plex Mono Light as stand-in for ABC Gaisyr Mono). Google receives the visitor IP; the privacy notice says so. For a fully self-hosted setup later: woff2 files in `assets/fonts/`, `@font-face` in `css/tokens.css`, then remove `fonts.googleapis.com` and `fonts.gstatic.com` from the CSP and the `<link>` in `index.html`.
 3. Domain: `https://kempelin.com` is a placeholder in `index.html` and `ko/index.html` (canonical, hreflang, Open Graph, JSON-LD), `sitemap.xml`, `robots.txt` and the www redirect in `vercel.json`. Replace everywhere once the domain is final.
 4. Contact data: `content/contact.js` holds the business phone and the email. The address is in `index.html` (footer and privacy notice).
@@ -79,7 +79,7 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 
 ## Security
 
-`vercel.json` sets a strict Content-Security-Policy (`default-src 'self'`, no inline scripts or styles), HSTS, nosniff, Referrer-Policy, Permissions-Policy and `frame-ancestors 'none'`. Do not add inline `<script>` or `style=""` attributes; put code in `js/` and styles in `css/`. The one temporary allowance (Google Fonts) is listed in the steps above. When the site runs on Cloudflare Pages, the same headers are set in `_headers`.
+`vercel.json` sets a strict Content-Security-Policy (`default-src 'self'`, no inline scripts or styles), HSTS, nosniff, Referrer-Policy, Permissions-Policy and `frame-ancestors 'none'`. Do not add inline `<script>` or `style=""` attributes; put code in `js/` and styles in `css/`. The one temporary allowance (Google Fonts) is listed in the steps above. It also sets the cache times: fonts one year, pictures, videos, icons and share images one day (they keep their file names when replaced).
 
 ## Responsive behaviour
 
