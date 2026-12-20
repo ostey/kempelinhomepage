@@ -2,7 +2,7 @@
 
 ## 2026-12-21
 - Korean company name and structured data (SEO). Korean home: title, og:title and twitter:title now read "Kempelin(켐펠린) – …"; description (meta, og, twitter) now includes "켐펠린", "아마존" and "TikTok Shop"; footer company line is "주식회사 켐펠린".
-- JSON-LD on both home pages rebuilt: Organization (`@id` `#org`, one canonical `url` https://kempelin.com/ in both languages, `legalName` 주식회사 켐펠린, `alternateName` Kempelin / 켐펠린 / 주식회사 켐펠린, logo, per-language description, address in the registered form, `areaServed`, `knowsAbout`) and one WebSite per language (`#site-en`, `#site-ko`, `inLanguage`, publisher = Organization). English visible text unchanged. No telephone, e-mail or postal code added (not yet confirmed).
+- JSON-LD on both home pages rebuilt: Organization (`@id` `#org`, one canonical `url` https://kempelin.com/ in both languages, `legalName` 주식회사 켐펠린, `alternateName` Kempelin / 켐펠린 / 주식회사 켐펠린, logo, per-language description, address in the registered form, `areaServed`, `knowsAbout`) and one WebSite per language (`#site-en`, `#site-ko`, `inLanguage`, publisher = Organization). English visible text unchanged. Postal code 06193 added to the address. Telephone and e-mail are deliberately not in the structured data (the business number is not to be shown in search results).
 - Files: `index.html`, `ko/index.html`, `CHANGES.md`.
 
 ## 2026-12-20 (3)
