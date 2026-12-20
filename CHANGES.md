@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-20 (3)
+- Added the Naver Search Advisor ownership meta tag (`naver-site-verification`) to the `<head>` of `index.html` and `ko/index.html`. No other change: GA4, CSP and SEO tags stay as they were; Cloudflare DNS is untouched.
+- Files: `index.html`, `ko/index.html`, `CHANGES.md`.
+
 ## 2026-12-20 (2)
 - The site is hosted on Vercel only (Cloudflare Pages project deleted; Cloudflare still provides DNS). Removed `_headers`, which was only used by Cloudflare Pages; `vercel.json` is the one place for security headers.
 - `vercel.json` cache rules: `/assets/fonts/*` one year (immutable); `/assets/img|video|icons|og/*` one day, because pictures keep their file names when replaced. Before, everything under `/assets/` was cached for a year, so a replaced picture could stay stale in visitors' browsers.
