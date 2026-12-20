@@ -1,7 +1,7 @@
 # Kempelin website
 
 One-page site for Kempelin (Seoul-based U.S. commerce operations team for Korean brands).
-Plain HTML, CSS and JavaScript (ES modules). No build step, no framework, no cookies, no forms, no analytics.
+Plain HTML, CSS and JavaScript (ES modules). No build step, no framework, no forms. Google Analytics 4 (`js/analytics.js`, live domain only, with privacy settings) sets first-party cookies.
 Specification: the Website PRD (Draft 1, 17 Nov 2026).
 
 ## Structure

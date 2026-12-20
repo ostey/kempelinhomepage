@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-20
+- Google Analytics 4 (G-302JM8HZZN) on every page, English and Korean (`js/analytics.js`, one `<script defer>` per page). No GA/GTM tag existed before, so nothing was duplicated; the file refuses to load twice.
+- Privacy settings in the code: runs only on kempelin.com / www.kempelin.com (not on localhost, pages.dev or Vercel previews); no Google signals; no ad personalization; sends the page path only (no query string or #fragment); referrer cut to the site name; skipped when the browser sends Do Not Track or Global Privacy Control.
+- CSP in `_headers` and `vercel.json` now allows `www.googletagmanager.com` (script), `*.google-analytics.com` and `*.googletagmanager.com` (img), `*.google-analytics.com`, `analytics.google.com`, `*.analytics.google.com` and `*.googletagmanager.com` (connect).
+- Privacy notice (`/privacy`, `/ko/privacy`): the sentence "no cookies, no analytics" is replaced by a description of Google Analytics 4; Google LLC row in the recipients table extended. `README.md` updated.
+- Files: `js/analytics.js`, all 13 HTML pages, `_headers`, `vercel.json`, `privacy/index.html`, `ko/privacy/index.html`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-15 (4)
 - `ko/index.html`: new start-page slogan "미국 시장은 한 번에 끝나지 않습니다." (headline, page title, Open Graph/Twitter titles, share image alt) and new sub line about one team doing Amazon, Instagram and TikTok Shop end to end at a cost that lasts. The English page is unchanged.
 - Files: `ko/index.html`, `CHANGES.md`.
