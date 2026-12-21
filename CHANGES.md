@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-21 (7)
+- Korean start page, Contact: new button "카카오톡 채널 추가" next to the phone button, linking to the Kakao Channel (https://pf.kakao.com/_xfFWDX/friend, opens in a new tab, `rel="noopener noreferrer"`). Outlined style so the phone button stays the main one. It is only a link: nothing is loaded from Kakao and nothing is sent before it is clicked; no CSP change. English page unchanged (Kakao is a Korean service; add there if wanted).
+- `css/sections.css`: `.cta-row` and `.kakao-btn`.
+- Korean privacy notice: one sentence about the Kakao Channel link.
+- Files: `ko/index.html`, `css/sections.css`, `ko/privacy/index.html`, `CHANGES.md`.
+
 ## 2026-12-21 (6)
 - Cookie consent and Meta Pixel. New `js/consent.js` (banner, settings panel, choice stored in `localStorage`, asked again after 12 months) and `css/consent.css` (loaded only when the banner or settings are shown). Three groups: Necessary (no cookies), Analytics (Google Analytics 4), Advertising (Meta Pixel). Opt-in for every visitor; "Reject all" / "Accept all" / "Settings" (one switch per group); footer link "Cookie settings" / "쿠키 설정" re-opens it on every page, EN and KO. Do Not Track / Global Privacy Control = "no" (no banner, nothing loads).
 - `js/analytics.js` now starts only after Analytics consent (same measurement ID, same privacy settings; Consent Mode default sets ad storage denied). Withdrawing sets the `ga-disable` flag and deletes `_ga*` cookies.
