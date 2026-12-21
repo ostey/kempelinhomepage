@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-21 (5)
+- Added the Meta Business Portfolio domain verification meta tag (`facebook-domain-verification`) to the `<head>` of `index.html` and `ko/index.html`, right after the Naver tag. No other change: Naver tag, GA4, CSP and SEO settings untouched; Cloudflare DNS not changed.
+- Files: `index.html`, `ko/index.html`, `CHANGES.md`.
+
 ## 2026-12-21 (4)
 - New share image `assets/og/share.png` (1200×630): Mist background, swallow mark, "kempelin" wordmark in Familjen Grotesk and one small mono line. The old image carried the English slogan, which also showed on Korean links. Same file name and size.
 - `og:image:alt` on both home pages updated to describe the new image (EN/KO).
