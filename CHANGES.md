@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-21 (6)
+- Cookie consent and Meta Pixel. New `js/consent.js` (banner, settings panel, choice stored in `localStorage`, asked again after 12 months) and `css/consent.css` (loaded only when the banner or settings are shown). Three groups: Necessary (no cookies), Analytics (Google Analytics 4), Advertising (Meta Pixel). Opt-in for every visitor; "Reject all" / "Accept all" / "Settings" (one switch per group); footer link "Cookie settings" / "쿠키 설정" re-opens it on every page, EN and KO. Do Not Track / Global Privacy Control = "no" (no banner, nothing loads).
+- `js/analytics.js` now starts only after Analytics consent (same measurement ID, same privacy settings; Consent Mode default sets ad storage denied). Withdrawing sets the `ga-disable` flag and deletes `_ga*` cookies.
+- New `js/metapixel.js`: Meta Pixel 1167682269497236 ("Kempelin Website"), loaded only after Advertising consent and only on kempelin.com. PageView only, automatic event detection off, no extra PageViews on hash changes, no `<noscript>` pixel. Withdrawing tells Meta `consent revoke` and deletes `_fbp` / `_fbc`.
+- `vercel.json` CSP: added `connect.facebook.net` (script-src, connect-src) and `www.facebook.com` (img-src, connect-src).
+- Privacy notices (EN/KO): new sections on cookies and your choice, Analytics, Advertising (Meta Pixel); recipients table now lists Meta; "Last updated" 21 December 2026; legal-review comments added (cross-border transfer, Meta entity).
+- All 13 pages load `consent.js`, `analytics.js`, `metapixel.js` (in this order). Naver and Meta verification tags, SEO tags and the intro are unchanged. `sitemap.xml` lastmod of the privacy pages updated.
+- To do by the owner: in Meta Events Manager turn "Automatic advanced matching" off and check Test events after the merge; legal review of the notices.
+- Files: `js/consent.js`, `js/metapixel.js`, `js/analytics.js`, `css/consent.css`, 13 HTML pages, `vercel.json`, `privacy/index.html`, `ko/privacy/index.html`, `sitemap.xml`, `README.md`, `CHANGES.md`.
+
 ## 2026-12-21 (5)
 - Added the Meta Business Portfolio domain verification meta tag (`facebook-domain-verification`) to the `<head>` of `index.html` and `ko/index.html`, right after the Naver tag. No other change: Naver tag, GA4, CSP and SEO settings untouched; Cloudflare DNS not changed.
 - Files: `index.html`, `ko/index.html`, `CHANGES.md`.
