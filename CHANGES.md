@@ -1,6 +1,7 @@
 # Changes
 
 ## 2026-12-21 (7)
+- English start page, Contact: the button now reads "Inquiry" (was "Talk to us"). On hover it shows tech@kempelin.com instead of the phone number, and clicking it opens a new email (mailto link). The hint line under it was changed to match. The email address is put together in the browser (`js/contact.js`), as in the footer. The phone number is no longer shown on either language of the site.
 - Korean start page, Contact: the "문의하기" button now connects to the Kakao Channel (https://pf.kakao.com/_xfFWDX/friend, new tab, `rel="noopener noreferrer"`). Same button and same hover effect as before, but the revealed text is "카카오톡으로 문의하기" instead of the phone number; the hint line under it was changed to match (`content/strings.ko.js`). The Korean page no longer shows the phone number; the English page is unchanged (phone reveal as before).
 - `ko/index.html`: the button is now a real link (`<a>`); `js/phone.js` supports a link as the button (class `open` instead of `aria-expanded`, the browser handles the click); `js/contact.js` fills the phone number only when the label is empty; `css/sections.css` `a.reveal-btn` and `.reveal-btn.open`.
 - It is only a link: nothing is loaded from Kakao and nothing is sent before it is clicked; no CSP change. Korean privacy notice has one sentence about it.
