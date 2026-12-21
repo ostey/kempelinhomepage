@@ -1,6 +1,6 @@
 /* 스크립트가 실행 중에 넣는 모든 문구 (한국어). 구조는 strings.en.js와 같습니다. */
 
-var HINT={open:'번호를 선택해 복사하세요',tap:'탭하면 번호가 보입니다',hover:'마우스를 올리거나 탭하면 번호가 보입니다'};
+var HINT={open:'누르면 카카오톡 채널이 열립니다',tap:'탭하면 카카오톡으로 연결됩니다',hover:'마우스를 올리면 카카오톡으로 연결됩니다'};
 
 var SVC_AMAZON={items:[{n:'제품 원가',v:6.50,c:'#EDE9AF'},{n:'Amazon 판매 수수료',v:4.31,c:'#ABB9BA'},{n:'FBA·배송비',v:6.20,c:'#FFFFFF'},{n:'광고비',v:5.17,c:'#8E9A7A'},{n:'반품',v:1.20,c:'#5F6A55'},{n:'남는 금액',v:6.53,c:'#DAE666'}]};
 var SVC_FUNDING={complete:'완료',missing:'누락'};

@@ -9,12 +9,13 @@ import {HINT} from '../content/strings.js';
   size(); try{document.fonts.ready.then(size)}catch(e){}
   addEventListener('resize',size);
   var touch=false; try{touch=!matchMedia('(hover:hover)').matches}catch(e){}
-  function set(v){ b.setAttribute('aria-expanded',v?'true':'false'); hint.textContent=v?HINT.open:(touch?HINT.tap:HINT.hover); }
+  var isLink=b.tagName==='A'; /* Korean page: the button is a real link (Kakao Channel), the browser opens it */
+  function set(v){ if(isLink) b.classList.toggle('open',v); else b.setAttribute('aria-expanded',v?'true':'false'); hint.textContent=v?HINT.open:(touch?HINT.tap:HINT.hover); }
   b.addEventListener('mouseenter',function(){ if(!touch) set(true) });
   b.addEventListener('mouseleave',function(){ if(!touch) set(false) });
   b.addEventListener('focus',function(){ var fv=false; try{fv=b.matches(':focus-visible')}catch(e){} if(!touch&&fv) set(true) });
   b.addEventListener('blur',function(){ if(!touch&&!b.matches(':hover')) set(false) });
   /* touch: first tap reveals, second tap calls (tel: link) */
-  b.addEventListener('click',function(){ if(!touch){ set(true); return } if(b.getAttribute('aria-expanded')==='true'){ location.href=TEL } else set(true) });
+  b.addEventListener('click',function(){ if(isLink) return; if(!touch){ set(true); return } if(b.getAttribute('aria-expanded')==='true'){ location.href=TEL } else set(true) });
   if(touch) hint.textContent=HINT.tap;
 })();

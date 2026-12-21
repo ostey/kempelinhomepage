@@ -181,11 +181,9 @@ html.pin .steps::after{height:calc((100% - 40px)*var(--p,0));background:var(--ac
 .reveal-btn .lab,.reveal-btn .num{display:block;grid-area:1/1;padding:0 32px;text-align:center;font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;transition:transform .6s var(--ease),opacity .4s var(--ease)}
 .reveal-btn .num{transform:translateY(160%);opacity:0;color:var(--butter)}
 .reveal-btn .lab{transform:translateY(0)}
-.reveal-btn[aria-expanded="true"] .lab{transform:translateY(-160%);opacity:0}
-.reveal-btn[aria-expanded="true"] .num{transform:translateY(0);opacity:1}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.kakao-btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 32px;border:1.5px solid var(--olive);border-radius:999px;color:var(--olive);text-decoration:none;font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease)}
-.kakao-btn:hover,.kakao-btn:focus-visible{background:var(--olive);color:var(--acid)}
+a.reveal-btn{text-decoration:none}
+.reveal-btn[aria-expanded="true"] .lab,.reveal-btn.open .lab{transform:translateY(-160%);opacity:0}
+.reveal-btn[aria-expanded="true"] .num,.reveal-btn.open .num{transform:translateY(0);opacity:1}
 .hint{display:block;margin-top:12px}
 footer{margin-top:clamp(56px,12vh,120px);display:grid;gap:6px;color:var(--olive-soft)}
 

@@ -1,10 +1,10 @@
 # Changes
 
 ## 2026-12-21 (7)
-- Korean start page, Contact: new button "카카오톡 채널 추가" next to the phone button, linking to the Kakao Channel (https://pf.kakao.com/_xfFWDX/friend, opens in a new tab, `rel="noopener noreferrer"`). Outlined style so the phone button stays the main one. It is only a link: nothing is loaded from Kakao and nothing is sent before it is clicked; no CSP change. English page unchanged (Kakao is a Korean service; add there if wanted).
-- `css/sections.css`: `.cta-row` and `.kakao-btn`.
-- Korean privacy notice: one sentence about the Kakao Channel link.
-- Files: `ko/index.html`, `css/sections.css`, `ko/privacy/index.html`, `CHANGES.md`.
+- Korean start page, Contact: the "문의하기" button now connects to the Kakao Channel (https://pf.kakao.com/_xfFWDX/friend, new tab, `rel="noopener noreferrer"`). Same button and same hover effect as before, but the revealed text is "카카오톡으로 문의하기" instead of the phone number; the hint line under it was changed to match (`content/strings.ko.js`). The Korean page no longer shows the phone number; the English page is unchanged (phone reveal as before).
+- `ko/index.html`: the button is now a real link (`<a>`); `js/phone.js` supports a link as the button (class `open` instead of `aria-expanded`, the browser handles the click); `js/contact.js` fills the phone number only when the label is empty; `css/sections.css` `a.reveal-btn` and `.reveal-btn.open`.
+- It is only a link: nothing is loaded from Kakao and nothing is sent before it is clicked; no CSP change. Korean privacy notice has one sentence about it.
+- Files: `ko/index.html`, `js/phone.js`, `js/contact.js`, `css/sections.css`, `content/strings.ko.js`, `ko/privacy/index.html`, `CHANGES.md`.
 
 ## 2026-12-21 (6)
 - Cookie consent and Meta Pixel. New `js/consent.js` (banner, settings panel, choice stored in `localStorage`, asked again after 12 months) and `css/consent.css` (loaded only when the banner or settings are shown). Three groups: Necessary (no cookies), Analytics (Google Analytics 4), Advertising (Meta Pixel). Opt-in for every visitor; "Reject all" / "Accept all" / "Settings" (one switch per group); footer link "Cookie settings" / "쿠키 설정" re-opens it on every page, EN and KO. Do Not Track / Global Privacy Control = "no" (no banner, nothing loads).
