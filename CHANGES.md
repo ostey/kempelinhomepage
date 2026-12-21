@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-21 (7)
+- English start page, Contact: the button now reads "Inquiry" (was "Talk to us"). On hover it shows tech@kempelin.com instead of the phone number, and clicking it opens a new email (mailto link). The hint line under it was changed to match. The email address is put together in the browser (`js/contact.js`), as in the footer. The phone number is no longer shown on either language of the site.
+- Korean start page, Contact: the "문의하기" button now connects to the Kakao Channel (https://pf.kakao.com/_xfFWDX/friend, new tab, `rel="noopener noreferrer"`). Same button and same hover effect as before, but the revealed text is "카카오톡으로 문의하기" instead of the phone number; the hint line under it was changed to match (`content/strings.ko.js`). The Korean page no longer shows the phone number; the English page is unchanged (phone reveal as before).
+- `ko/index.html`: the button is now a real link (`<a>`); `js/phone.js` supports a link as the button (class `open` instead of `aria-expanded`, the browser handles the click); `js/contact.js` fills the phone number only when the label is empty; `css/sections.css` `a.reveal-btn` and `.reveal-btn.open`.
+- It is only a link: nothing is loaded from Kakao and nothing is sent before it is clicked; no CSP change. Korean privacy notice has one sentence about it.
+- Files: `ko/index.html`, `js/phone.js`, `js/contact.js`, `css/sections.css`, `content/strings.ko.js`, `ko/privacy/index.html`, `CHANGES.md`.
+
 ## 2026-12-21 (6)
 - Cookie consent and Meta Pixel. New `js/consent.js` (banner, settings panel, choice stored in `localStorage`, asked again after 12 months) and `css/consent.css` (loaded only when the banner or settings are shown). Three groups: Necessary (no cookies), Analytics (Google Analytics 4), Advertising (Meta Pixel). Opt-in for every visitor; "Reject all" / "Accept all" / "Settings" (one switch per group); footer link "Cookie settings" / "쿠키 설정" re-opens it on every page, EN and KO. Do Not Track / Global Privacy Control = "no" (no banner, nothing loads).
 - `js/analytics.js` now starts only after Analytics consent (same measurement ID, same privacy settings; Consent Mode default sets ad storage denied). Withdrawing sets the `ga-disable` flag and deletes `_ga*` cookies.

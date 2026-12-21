@@ -1,7 +1,7 @@
 /* All visible copy that scripts insert at runtime. One file per language: strings.en.js, strings.ko.js (chosen in strings.js by the page language).
    Static page copy stays in index.html as real HTML text (search engines, no-JS visitors). */
 
-var HINT={open:'Select the number to copy it',tap:'Tap to show the number',hover:'Hover or tap to show the number'};
+var HINT={open:'Click to write to us by email',tap:'Tap to write to us by email',hover:'Hover to write to us by email'};
 
 var SVC_AMAZON={items:[{n:'Product cost',v:6.50,c:'#EDE9AF'},{n:'Amazon referral fee',v:4.31,c:'#ABB9BA'},{n:'FBA and shipping',v:6.20,c:'#FFFFFF'},{n:'Advertising',v:5.17,c:'#8E9A7A'},{n:'Returns',v:1.20,c:'#5F6A55'},{n:'You keep',v:6.53,c:'#DAE666'}]};
 var SVC_FUNDING={complete:'Complete',missing:'Missing'};
