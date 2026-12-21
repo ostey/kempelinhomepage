@@ -1,7 +1,7 @@
 # Kempelin website
 
 One-page site for Kempelin (Seoul-based U.S. commerce operations team for Korean brands).
-Plain HTML, CSS and JavaScript (ES modules). No build step, no framework, no forms. Google Analytics 4 (`js/analytics.js`, live domain only, with privacy settings) sets first-party cookies.
+Plain HTML, CSS and JavaScript (ES modules). No build step, no framework, no forms. Cookie consent (`js/consent.js`, `css/consent.css`) gates Google Analytics 4 (`js/analytics.js`) and the Meta Pixel (`js/metapixel.js`); both run on the live domain only and only after opt-in. See "Cookie consent" below.
 Specification: the Website PRD (Draft 1, 17 Nov 2026).
 
 ## Structure
@@ -76,6 +76,15 @@ Open http://localhost:8000. ES modules need a server; opening index.html from di
 6. Share image `assets/og/share.png` (1200×630): Mist background, swallow mark and the wordmark in Familjen Grotesk, no slogan, so it fits both languages and survives headline changes. Check previews in LinkedIn, iMessage and KakaoTalk after changing it (these services cache old images; use their debugger/refresh tools).
 7. Replace the placeholder pictures `assets/img/work-*.jpg` and their alt texts with Kempelin's own work.
 8. Test the 3D swift on real phones; run Lighthouse, axe, a keyboard pass and VoiceOver (PRD 13).
+
+## Cookie consent
+- Three groups: Necessary (only remembers the choice in `localStorage` key `kempelin-consent`, no cookie), Analytics (Google Analytics 4, `js/analytics.js`), Advertising (Meta Pixel `1167682269497236`, `js/metapixel.js`).
+- Opt-in for every visitor: analytics and advertising scripts are not requested until the visitor agrees. "Reject all" and "Accept all" are equally prominent; "Settings" has one switch per group. The choice is asked again after 12 months.
+- Do Not Track / Global Privacy Control counts as "no": no banner, nothing loads.
+- Footer link "Cookie settings" / "쿠키 설정" (added by `js/consent.js` to the footer of every page) re-opens the settings. Withdrawing sets `ga-disable-G-302JM8HZZN`, tells Meta `consent revoke` and deletes `_ga*`, `_fbp`, `_fbc`.
+- The Pixel sends `PageView` only; automatic event detection is off (`autoConfig` false) and hash changes do not create PageViews. Keep "Automatic advanced matching" off in Meta Events Manager. No `<noscript>` image pixel (it would track without consent).
+- CSP (`vercel.json`) allows `connect.facebook.net` (script, connect) and `www.facebook.com` (img, connect). Script order on every page: `consent.js`, `analytics.js`, `metapixel.js` (all `defer`).
+- New tracking tools must be added behind `window.kempelinConsent.on(...)` and listed in the privacy notices (EN/KO).
 
 ## Security
 
